@@ -42,6 +42,8 @@ vim.keymap.set("n", "K", vim.lsp.buf.hover)
 -- vim.keymap.set('n', '<leader>rn', vim.lsp.buf.rename)
 -- vim.keymap.set('n', '<c-n>', 'Vexplore')
 
+vim.diagnostic.config({ jump = { float = true } })
+
 -- Crazy ast-grep bindings in vim
 
 local function sg_run_picker()
@@ -72,6 +74,7 @@ local capabilities = require('cmp_nvim_lsp').default_capabilities()
 vim.lsp.enable('tsgo', { capabilities = capabilities })
 vim.lsp.enable('svelte')
 vim.lsp.enable('eslint')
+vim.lsp.enable('rust_analyzer')
 
 cmp.setup({
   completion = {

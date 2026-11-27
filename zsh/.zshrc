@@ -1,7 +1,7 @@
 typeset -U path
-path=(~/bin $path[@])
+path=(~/bin $path)
 if [ -d /opt/homebrew/bin ]; then
-	path+=(/opt/homebrew/bin)
+  path=(/opt/homebrew/bin $path)
 fi
 if [ -d ~/Android/Sdk ]; then
 	path+=(~/Android/Sdk/emulator ~/Android/Sdk/tools ~/Android/Sdk/platform-tools)
@@ -19,6 +19,7 @@ if [ -d ~/.cargo ]; then
 	. ~/.cargo/env
 fi
 if [ -d ~/go ]; then
+  export GOPATH=$(go env GOPATH)
   path+=(~/go/bin)
 fi
 if [ -d /opt/nvim ]; then
@@ -26,6 +27,9 @@ if [ -d /opt/nvim ]; then
 fi
 if [ -d ~/.local/share/mise/shims ]; then
   path+=(~/.local/share/mise/shims)
+fi
+if [ -d ~/.zena ]; then
+  path+=(~/.zena/bin)
 fi
 
 source ~/.zsh/antigen/antigen.zsh
